@@ -2,19 +2,34 @@
 @using Foodloop.Models
 @model Foodloop.Pages.SamletModel
 @{
-    ViewData["Title"] = "Festival App - Kunde";
+    ViewData["Title"] = "Festival Kort";
 }
 
 <div class="container my-4">
-    <h1 class="text-center mb-4">Festival App - Kunde</h1>
+    <h1 class="text-center mb-4">Festival Kort</h1>
+    <p class="text-center">Vælg en bod for at se menuen</p>
+
+    <div class="text-center mb-3">
+        <a asp-page="/Bod/KundeDashboard" class="btn btn-outline-dark">
+            Se Mine ordrer
+        </a>
+    </div>
+
+    <!-- Signatur -->
+    <div class="card mb-4 p-3">
+        <h5>Signatur</h5>
+        <span class="me-3"><span style="color:green;">●</span> Åben</span>
+        <span class="me-3"><span style="color:goldenrod;">●</span> Optaget</span>
+        <span><span style="color:red;">●</span> Lukket</span>
+    </div>
 
     <!-- Kort over området -->
     <div id="map" 
-         style="height: 390px; width: 80%; max-width: 700px; margin: 0 auto 30px auto; border-radius: 10px;">
+         style="height: 450px; width: 100%; max-width: 900px; margin: 0 auto 30px auto; border-radius: 10px;">
     </div> 
 
     <!-- Liste over alle boder -->
-    <h2>Alle boder</h2>
+    <h4>Alle boder</h4>
     <div class="list-group">
         @foreach (var bod in Model.Boder)
         {
@@ -42,42 +57,40 @@
                         <span class="badge bg-danger me-2">Lukket</span>
                     }
 
-                    <a asp-page="Menu" asp-route-id="@bod.Id" class="btn btn-dark">Se menu</a>
+                    <a asp-page="/Menu" asp-route-id="@bod.BodId" class="btn btn-dark">Se menu</a>
                 </div>
             </div>
         }
     </div>
 </div>
 
-@section Scripts { 
-<script>
-    // Initier Leaflet-kort
-    var map = L.map('map').setView([55.6171, 12.0796], 17);
+@section Scripts {
+    <script>
+        // Initier Leaflet-kort
+        var map = L.map('map').setView([55.6171, 12.0796], 17);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
 
-    // Hent boder fra server (liste fra C# model → JS array)
-    var boder = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Boder ?? new List<Bod>()));
+        var boder = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Boder ?? new List<Bod>()));
 
-    // Tilføj markører til kortet
-    boder.forEach(function (bod) {
-        var popupContent = `
-            <b>${bod.Navn}</b><br/>
-            Kategori: ${bod.Kategori}<br/>
-            Status: ${bod.Status}<br/>
-            Lokation: ${bod.Lokation}
-        `;
-
-        // OBS: kræver Latitude/Longitude i databasen, ellers sættes marker ved [0,0]
-        if (bod.Latitude && bod.Longitude) {
-            L.marker([bod.Latitude, bod.Longitude])
-                .addTo(map)
-                .bindPopup(popupContent);
-        }
-    });
-</script>
+        // Tilføj markører
+        boder.forEach(function (bod) {
+            if (bod.Latitude && bod.Longitude) {
+                var popupContent = `
+                    <b>${bod.Navn}</b><br/>
+                    ${bod.Kategori}<br/>
+                    Status: ${bod.Status}<br/>
+                    ${bod.Lokation}<br/>
+                    <a href='/Menu?id=${bod.BodId}' class='btn btn-sm btn-dark mt-2'>Se menu</a>
+                `;
+                L.marker([bod.Latitude, bod.Longitude])
+                    .addTo(map)
+                    .bindPopup(popupContent);
+            }
+        });
+    </script>
 }
 
 @functions {

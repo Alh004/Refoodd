@@ -27,7 +27,6 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
                     </li>
-                    <a asp-page="/Bod/Indexbod" class="btn btn-primary">Se boder</a>
                     <a asp-page="/Bod/Samlet" class="btn btn-primary">Se alt</a>
                     <a asp-page="/Bod/KundeOpret" class="btn btn-primary">Opret login kunde</a>
                     <a asp-page="/Bod/Login" class="btn btn-primary">Login for bod</a>
@@ -41,7 +40,8 @@
                     }
                     else
                     {
-                    <!-- Kunde logget ind -->
+                        <!-- Kunde logget ind -->
+                        <a asp-page="/Bod/KundeDashboard" class="btn btn-primary">Tilbage til min side</a>
                     <form method="post" asp-page="/Bod/KundeLogin" asp-page-handler="Logout" class="d-inline">
                         <button type="submit" class="btn btn-danger">Log ud (kunde)</button>
                     </form>
