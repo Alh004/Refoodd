@@ -17,4 +17,8 @@
       <PackageReference Include="SQL" Version="1.0.0.1" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Include="wwwroot\Logo.png" />
+    </ItemGroup>
+
 </Project>

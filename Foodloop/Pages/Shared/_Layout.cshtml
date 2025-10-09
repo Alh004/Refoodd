@@ -1,73 +1,155 @@
 ﻿@using Microsoft.AspNetCore.Http
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - Foodloop</title>
+
+    <!-- Bootstrap & styles -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/Foodloop.styles.css" asp-append-version="true"/>
 
-    <!-- Leaflet CSS -->
+    <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-</head>
-<body>
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container">
-            <a class="navbar-brand" asp-area="" asp-page="/Index">Foodloop</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                    </li>
-                    <a asp-page="/Bod/Samlet" class="btn btn-primary">Se alt</a>
-                    <a asp-page="/Bod/KundeOpret" class="btn btn-primary">Opret login kunde</a>
-                    <a asp-page="/Bod/Login" class="btn btn-primary">Login for bod</a>
-                </ul>
 
-                <div class="ms-auto">
-                    @if (string.IsNullOrEmpty(Context.Session.GetString("ArmbandKode")))
-                    {
-                    <!-- Kunde ikke logget ind -->
-                    <a asp-page="/Bod/KundeLogin" class="btn btn-primary">Login for kunde</a>
-                    }
-                    else
-                    {
-                        <!-- Kunde logget ind -->
-                        <a asp-page="/Bod/KundeDashboard" class="btn btn-primary">Tilbage til min side</a>
-                    <form method="post" asp-page="/Bod/KundeLogin" asp-page-handler="Logout" class="d-inline">
-                        <button type="submit" class="btn btn-danger">Log ud (kunde)</button>
-                    </form>
-                    }
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* ---------- Global Layout ---------- */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #fff 0%, #fff6ed 100%);
+            color: #222;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1; /* gør at footeren bliver skubbet ned */
+            margin-top: 20px;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background-color: #FF6600 !important;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 60px;
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn-primary {
+            background-color: #222 !important;
+            border-color: #222 !important;
+            color: #fff !important;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #FF6600 !important;
+            border-color: #FF6600 !important;
+        }
+
+        .btn-danger {
+            background-color: #ff3333 !important;
+            border-color: #ff3333 !important;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background-color: #FF6600;
+            color: white;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.9em;
+            margin-top: auto; /* skubber footeren i bunden */
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">
+                    <img src="~/Logo.png" alt="Foodloop logo" style="height:120px; margin-right:35px;">
+                    Foodloop - Roskilde Festival Edition
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Index">Home</a>
+                        </li>
+                        <li><a asp-page="/Bod/Samlet" class="nav-link">Se boder</a></li>
+                        <li><a asp-page="/Bod/KundeOpret" class="nav-link">Opret login kunde</a></li>
+                        <li><a asp-page="/Bod/Login" class="nav-link">Login for bod</a></li>
+                    </ul>
+
+                    <div class="ms-auto">
+                        @if (string.IsNullOrEmpty(Context.Session.GetString("ArmbandKode")))
+                        {
+                            <a asp-page="/Bod/KundeLogin" class="btn btn-primary">Login for kunde</a>
+                        }
+                        else
+                        {
+                            <a asp-page="/Bod/KundeDashboard" class="btn btn-primary">Min side</a>
+                            <form method="post" asp-page="/Bod/KundeLogin" asp-page-handler="Logout" class="d-inline">
+                                <button type="submit" class="btn btn-danger">Log ud</button>
+                            </form>
+                        }
+                    </div>
                 </div>
             </div>
-        </div>
-    </nav>
-</header>
-<div class="container">
-    <main role="main" class="pb-3">
+        </nav>
+    </header>
+
+    <main role="main" class="container pb-3">
         @RenderBody()
     </main>
-</div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2025 - Foodloop - <a asp-area="" asp-page="/Privacy">Privacy</a>
-    </div>
-</footer>
+    <footer>
+        <p>&copy; 2025 Foodloop – Roskilde Festival Edition 🎪</p>
+    </footer>
 
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-@await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
