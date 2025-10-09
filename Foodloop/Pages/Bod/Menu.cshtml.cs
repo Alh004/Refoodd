@@ -2,10 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
 using Foodloop.Models;
-using Foodloop.Helpers;   // <-- skal stå her udenfor namespace
+using Foodloop.Helpers;
 
 namespace Foodloop.Pages
-
 {
     public class MenuModel : PageModel
     {
@@ -24,7 +23,7 @@ namespace Foodloop.Pages
             cmdBod.Parameters.AddWithValue("@id", id);
             BodNavn = (string?)cmdBod.ExecuteScalar() ?? "";
 
-            var cmd = new SqlCommand("SELECT MadID, Navn, Beskrivelse, Pris FROM Retter WHERE BodID=@id", conn);
+            var cmd = new SqlCommand("SELECT MadID, BodID, Navn, Beskrivelse, Pris FROM Retter WHERE BodID=@id", conn);
             cmd.Parameters.AddWithValue("@id", id);
 
             using var reader = cmd.ExecuteReader();
@@ -33,9 +32,10 @@ namespace Foodloop.Pages
                 Retter.Add(new Ret
                 {
                     MadID = reader.GetInt32(0),
-                    Navn = reader.GetString(1),
-                    Beskrivelse = reader.IsDBNull(2) ? "" : reader.GetString(2),
-                    Pris = reader.GetDecimal(3)
+                    BodID = reader.GetInt32(1),
+                    Navn = reader.GetString(2),
+                    Beskrivelse = reader.IsDBNull(3) ? "" : reader.GetString(3),
+                    Pris = reader.GetDecimal(4)
                 });
             }
         }
