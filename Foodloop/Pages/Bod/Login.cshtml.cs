@@ -13,7 +13,7 @@ namespace Foodloop.Pages.Bod
         public string Email { get; set; } = string.Empty;
 
         [BindProperty]
-        public string Password { get; set; } = string.Empty; // LoginKode for bod
+        public string Password { get; set; } = string.Empty;
 
         public string Message { get; set; } = string.Empty;
 
@@ -30,9 +30,8 @@ namespace Foodloop.Pages.Bod
             using var conn = new SqlConnection(_connectionString);
             conn.Open();
 
-            // Tjek Bod (Email + LoginKode)
             var cmdBod = new SqlCommand(
-                "SELECT TOP 1 * FROM Boder WHERE Email = @Email AND LoginKode = @Password",
+                "SELECT BodId, Navn FROM Boder WHERE Email = @Email AND LoginKode = @Password",
                 conn
             );
             cmdBod.Parameters.AddWithValue("@Email", Email);
@@ -41,11 +40,23 @@ namespace Foodloop.Pages.Bod
             using var reader = cmdBod.ExecuteReader();
             if (reader.Read())
             {
-                // Bod fundet → redirect til AdminDashboard
+                int bodId = reader.GetInt32(0);
+                string bodNavn = reader.GetString(1);
+
+                // Gem i session
+                HttpContext.Session.SetInt32("BodID", bodId);
+                HttpContext.Session.SetString("BodNavn", bodNavn);
+
+                // SPECIAL CASE → veganvibes bruger sendes til Bodside
+                if (Email.ToLower() == "hello@veganvibes.dk" && Password == "login05")
+                {
+                    return RedirectToPage("/Bod/Bodside");
+                }
+
+                // Alle andre logges ind normalt og sendes til AdminDashboard
                 return RedirectToPage("/Bod/AdminDashboard");
             }
 
-            // Ingen match
             Message = "Login mislykkedes – prøv igen.";
             return Page();
         }

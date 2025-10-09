@@ -1,0 +1,115 @@
+@page
+@model Foodloop.Pages.Bod.BodsideModel
+@{
+ViewData["Title"] = "Bodside Dashboard";
+}
+
+<h1>Bodside Dashboard</h1>
+
+<!-- Statistikbokse -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Omsætning</h5>
+                <p class="card-text">@Model.TotalOmsætning.ToString("N0") kr</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Ordrer</h5>
+                <p class="card-text">@Model.TotalOrdrer</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Solgte retter</h5>
+                <p class="card-text">@Model.TotalRetter</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Knapper til at skifte visning -->
+<div class="mb-3">
+    <button class="btn btn-outline-primary me-2" onclick="showSection('orders')">Vis Ordrer</button>
+    <button class="btn btn-outline-secondary" onclick="showSection('orderlines')">Vis Ordrelinjer</button>
+</div>
+
+<!-- Ordrer -->
+<div id="orders-section">
+    <h2>Ordrer</h2>
+    <table class="table table-striped mb-4">
+        <thead>
+        <tr>
+            <th>Ordre ID</th>
+            <th>Kunde ID</th>
+            <th>Dato</th>
+            <th>Status</th>
+            <th>Handling</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var ordre in Model.Orders)
+        {
+        <tr>
+            <td>@ordre.OrdreID</td>
+            <td>@ordre.KundeID</td>
+            <td>@ordre.Dato.ToString("dd-MM-yyyy HH:mm")</td>
+            <td>@ordre.Status</td>
+            <td>
+                <form method="post" asp-page-handler="UpdateStatus">
+                    <input type="hidden" name="ordreId" value="@ordre.OrdreID" />
+                    <select name="status" class="form-select form-select-sm d-inline w-auto">
+                        <option value="Ny" selected="@(ordre.Status=="Ny")">Ny</option>
+                        <option value="Under tilberedning" selected="@(ordre.Status=="Under tilberedning")">Under tilberedning</option>
+                        <option value="Klar til afhentning" selected="@(ordre.Status=="Klar til afhentning")">Klar til afhentning</option>
+                        <option value="Afsluttet" selected="@(ordre.Status=="Afsluttet")">Afsluttet</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Opdater</button>
+                </form>
+            </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<!-- OrdreLinjer -->
+<div id="orderlines-section" style="display:none;">
+    <h2>Ordre Linjer</h2>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Ordre ID</th>
+            <th>Mad ID</th>
+            <th>Antal</th>
+            <th>Pris</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var line in Model.OrdreLinje)
+        {
+        <tr>
+            <td>@line.OrdreID</td>
+            <td>@line.MadID</td>
+            <td>@line.Antal</td>
+            <td>@line.Pris.ToString("N2") kr</td>
+        </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+<script>
+    function showSection(section) {
+        document.getElementById('orders-section').style.display = section === 'orders' ? 'block' : 'none';
+        document.getElementById('orderlines-section').style.display = section === 'orderlines' ? 'block' : 'none';
+    }
+</script>
+}

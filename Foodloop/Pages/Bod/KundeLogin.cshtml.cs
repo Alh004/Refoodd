@@ -58,7 +58,7 @@ namespace Foodloop.Pages.Kunde
         public IActionResult OnPostLogout()
         {
             HttpContext.Session.Clear();
-            return RedirectToPage("/Pages/Bod/KundeLogin");
+            return RedirectToPage("/Bod/KundeLogin");
         }
     
     }

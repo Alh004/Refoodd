@@ -29,12 +29,12 @@ namespace Foodloop.Pages.Kunde
                 return RedirectToPage("/Kunde/Login");
             }
 
-            // Hent ordrer + ordrelinjer fra DB
+            // Hent ordrer + ordrelinjer + status fra DB
             using var conn = new SqlConnection(_connectionString);
             conn.Open();
 
             var cmd = new SqlCommand(@"
-                SELECT o.OrdreID, o.Dato, 
+                SELECT o.OrdreID, o.Dato, o.Status,
                        r.Navn AS RetNavn, ol.Antal, ol.Pris
                 FROM Ordrer o
                 JOIN OrdreLinje ol ON o.OrdreID = ol.OrdreID
@@ -51,6 +51,7 @@ namespace Foodloop.Pages.Kunde
             {
                 int ordreId = reader.GetInt32(0);
                 DateTime dato = reader.GetDateTime(1);
+                string status = reader.IsDBNull(2) ? "Ny" : reader.GetString(2);
 
                 if (!ordreDict.ContainsKey(ordreId))
                 {
@@ -58,15 +59,16 @@ namespace Foodloop.Pages.Kunde
                     {
                         OrdreID = ordreId,
                         Dato = dato,
+                        Status = status,
                         Linjer = new List<KundeOrdreLinje>()
                     };
                 }
 
                 ordreDict[ordreId].Linjer.Add(new KundeOrdreLinje
                 {
-                    RetNavn = reader.GetString(2),
-                    Antal = reader.GetInt32(3),
-                    Pris = reader.GetDecimal(4)
+                    RetNavn = reader.IsDBNull(3) ? "" : reader.GetString(3),
+                    Antal = reader.IsDBNull(4) ? 0 : reader.GetInt32(4),
+                    Pris = reader.IsDBNull(5) ? 0 : reader.GetDecimal(5)
                 });
             }
 
@@ -86,6 +88,7 @@ namespace Foodloop.Pages.Kunde
     {
         public int OrdreID { get; set; }
         public DateTime Dato { get; set; }
+        public string Status { get; set; } = "Ny";   // ✅ tilføjet
         public List<KundeOrdreLinje> Linjer { get; set; } = new();
     }
 
