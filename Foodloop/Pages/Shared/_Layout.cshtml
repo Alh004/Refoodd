@@ -1,25 +1,16 @@
 ﻿@using Microsoft.AspNetCore.Http
-
 <!DOCTYPE html>
 <html lang="da">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Foodloop</title>
 
-    <!-- Bootstrap & styles -->
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/Foodloop.styles.css" asp-append-version="true"/>
-
-    <!-- Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
 
     <style>
-        /* ---------- Global Layout ---------- */
         html, body {
             height: 100%;
             margin: 0;
@@ -30,22 +21,13 @@
             flex-direction: column;
         }
 
-        main {
-            flex: 1; /* gør at footeren bliver skubbet ned */
-            margin-top: 20px;
-        }
+        main { flex: 1; padding: 30px 0; }
 
-        /* ---------- Navbar ---------- */
+        /* --- Navbar --- */
         .navbar {
-            background-color: #FF6600 !important;
+            background-color: #ff6600 !important;
             box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-        }
-
-        .navbar-brand {
-            color: #fff !important;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
+            margin-bottom: 0;
         }
 
         .navbar-brand img {
@@ -53,103 +35,129 @@
             margin-right: 10px;
         }
 
-        .nav-link {
-            color: white !important;
+        .nav-item .nav-link {
             font-weight: 500;
-            margin-right: 10px;
+            transition: transform 0.2s ease;
         }
 
-        .nav-link:hover {
+        /* Flyt “Se boder” lidt op */
+        .nav-item:nth-child(2) {
+            margin-top: -3px;
+        }
+
+        .nav-item .nav-link:hover {
+            transform: translateY(-2px);
             text-decoration: underline;
         }
 
-        /* ---------- Buttons ---------- */
-        .btn-primary {
-            background-color: #222 !important;
-            border-color: #222 !important;
-            color: #fff !important;
-            font-weight: 500;
-            margin-left: 5px;
+        /* --- Banner under navbar --- */
+        .festival-banner {
+            width: 100%;
+            background-color: #ff8533;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            overflow: hidden;
+            height: 45px;
+            line-height: 45px;
+            position: relative;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            z-index: 900;
         }
 
-        .btn-primary:hover {
-            background-color: #FF6600 !important;
-            border-color: #FF6600 !important;
+        .banner-text {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            white-space: nowrap;
+            padding-left: 10px;
         }
 
-        .btn-danger {
-            background-color: #ff3333 !important;
-            border-color: #ff3333 !important;
-        }
-
-        /* ---------- Footer ---------- */
+        /* --- Footer --- */
         footer {
-            background-color: #FF6600;
+            background-color: #ff6600;
             color: white;
             text-align: center;
             padding: 12px 0;
             font-size: 0.9em;
-            margin-top: auto; /* skubber footeren i bunden */
+            margin-top: auto;
             width: 100%;
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">
-                    <img src="~/Logo.png" alt="Foodloop logo" style="height:120px; margin-right:35px;">
-                    Foodloop - Roskilde Festival Edition
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">
+                <img src="~/Logo.png" alt="Foodloop logo" style="height:100px; margin-right:35px;"/>
+            </a>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-page="/Index">Home</a>
-                        </li>
-                        <li><a asp-page="/Bod/Samlet" class="nav-link">Se boder</a></li>
-                        <li><a asp-page="/Bod/KundeOpret" class="nav-link">Opret login kunde</a></li>
-                        <li><a asp-page="/Bod/Login" class="nav-link">Login for bod</a></li>
-                    </ul>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link text-white" asp-page="/Index">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" asp-page="/Bod/Samlet">Se boder</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" asp-page="/Bod/KundeOpret">Opret login kunde</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" asp-page="/Bod/Login">Login for bod</a></li>
+                </ul>
 
-                    <div class="ms-auto">
-                        @if (string.IsNullOrEmpty(Context.Session.GetString("ArmbandKode")))
-                        {
-                            <a asp-page="/Bod/KundeLogin" class="btn btn-primary">Login for kunde</a>
-                        }
-                        else
-                        {
-                            <a asp-page="/Bod/KundeDashboard" class="btn btn-primary">Min side</a>
-                            <form method="post" asp-page="/Bod/KundeLogin" asp-page-handler="Logout" class="d-inline">
-                                <button type="submit" class="btn btn-danger">Log ud</button>
-                            </form>
-                        }
-                    </div>
+                <div class="ms-auto">
+                    @if (string.IsNullOrEmpty(Context.Session.GetString("ArmbandKode")))
+                    {
+                        <a asp-page="/Bod/KundeLogin" class="btn btn-dark">Login for kunde</a>
+                    }
+                    else
+                    {
+                        <a asp-page="/Bod/KundeDashboard" class="btn btn-dark">Min side</a>
+                        <form method="post" asp-page="/Bod/KundeLogin" asp-page-handler="Logout" class="d-inline">
+                            <button type="submit" class="btn btn-danger">Log ud</button>
+                        </form>
+                    }
                 </div>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
-    <main role="main" class="container pb-3">
+    <!-- 🎪 Banner lige under navbar -->
+    <div class="festival-banner" id="banner">
+        <div class="banner-text" id="bannerText">
+            Red mad&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Støt bæredygtighed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Oplev smagen af Roskilde Festival&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Red mad&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Støt bæredygtighed
+        </div>
+    </div>
+</header>
+
+<main role="main">
+    <div class="container">
         @RenderBody()
-    </main>
+    </div>
+</main>
 
-    <footer>
-        <p>&copy; 2025 Foodloop – Roskilde Festival Edition 🎪</p>
-    </footer>
+<footer>
+    <p>&copy; 2025 Foodloop – Roskilde Festival Edition 🎪</p>
+</footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+<!-- ✅ Scroll animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("banner");
+        const text = document.getElementById("bannerText");
+        let pos = banner.offsetWidth;
+
+        function scrollText() {
+            pos -= 2;
+            if (pos < -text.offsetWidth) pos = banner.offsetWidth;
+            text.style.transform = `translateX(${pos}px)`;
+            requestAnimationFrame(scrollText);
+        }
+
+        setTimeout(scrollText, 0);
+    });
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

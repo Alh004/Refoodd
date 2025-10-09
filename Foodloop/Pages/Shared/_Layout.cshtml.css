@@ -45,4 +45,47 @@ button.accept-policy {
   width: 100%;
   white-space: nowrap;
   line-height: 60px;
+
+<div class="festival-banner">
+<div class="scroll-text">
+🌍 Red mad – Støt bæredygtighed – Oplev smagen af Roskilde Festival 🍕🌱 🌍 Red mad – Støt bæredygtighed – Oplev smagen af Roskilde Festival 🍕🌱
+</div>
+</div>
+
+@section Styles {
+<style>
+.festival-banner {
+    width: 100%;
+    background-color: #ff6600;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 8px 0;
+    position: relative;
+}
+
+    .scroll-text {
+        display: inline-block;
+        position: relative;
+        animation: moveText 25s linear infinite;
+    }
+
+    /* Den vigtige animation */
+    @keyframes moveText {
+        0% {
+            left: 100%;
+        }
+        100% {
+            left: -100%;
+        }
+    }
+
+    .festival-banner:hover .scroll-text {
+        animation-play-state: paused;
+    }
+</style>
+}
+
 }

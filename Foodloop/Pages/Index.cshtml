@@ -4,7 +4,50 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">HI</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+    
+    <!-- 📸 Billeder fra Roskilde -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <img src="https://th.bing.com/th/id/OIP.hdDLKDT1majE-MExHjYjhwHaE8?w=257&h=180&c=7&r=0&o=7&cb=12&dpr=1.5&pid=1.7&rm=3"
+                     alt="Festivalstemning"
+                     class="img-fluid rounded shadow-lg" />
+            </div>
+            <div class="col-md-4">
+                <img src="https://migogkbh.dk/wp-content/uploads/2023/06/roskilde-Emil-Lyders-1600px_COLOURBOX54900046.jpeg"
+                     alt="Roskilde publikum"
+                     class="img-fluid rounded shadow-lg" />
+            </div>
+            <div class="col-md-4">
+                <img src="https://th.bing.com/th/id/OIP.qSrD4-IbsgahD7Gd9IyZ8AHaE8?w=279&h=186&c=7&r=0&o=7&cb=12&dpr=1.5&pid=1.7&rm=3"
+                     alt="Madbod og musik"
+                     class="img-fluid rounded shadow-lg" />
+            </div>
+        </div>
+    </div>
+    
+    <!-- 🎯 Mission sektion -->
+    <div class="container my-5 py-4 rounded shadow-sm" style="background-color:#fff3e0;">
+        <h2 class="fw-bold text-center text-orange mb-4">Vores Mission 🎯</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-semibold">🌍 Bæredygtighed</h5>
+                <p>Vi arbejder for et grønnere festivalmiljø med mindre madspild og smartere brug af ressourcer.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-semibold">🤝 Fællesskab</h5>
+                <p>Foodloop skaber forbindelse mellem gæster, frivillige og madboder i ægte festivalånd.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-semibold">🍴 Innovation</h5>
+                <p>Vores app giver en ny måde at opleve festivalmad – hurtigt, nemt og gennemsigtigt.</p>
+            </div>
+        </div>
+    </div>
+        
+    
+    <!-- CTA -->
+    <div class="text-center my-5">
+        <a asp-page="/Bod/Samlet" class="btn btn-lg btn-dark shadow-sm px-4 py-2">Se boderne</a>
+    </div>
+    
